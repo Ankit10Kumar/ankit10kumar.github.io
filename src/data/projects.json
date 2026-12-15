@@ -1,0 +1,236 @@
+[
+  {
+    "slug": "realtime-gateway",
+    "title": "Real-time WebSocket Gateway",
+    "kind": "Real-time event processing",
+    "status": "production",
+    "context": "Vama · 2024–present",
+    "illustration": "gateway",
+    "summary": "A horizontally scalable, Kubernetes-hosted gateway that keeps 10K+ concurrent connections alive and routes 100K+ messages a day for a live consultation platform.",
+    "metrics": [
+      {
+        "value": "10K+",
+        "label": "concurrent connections"
+      },
+      {
+        "value": "100K+",
+        "label": "messages / day"
+      },
+      {
+        "value": "−91%",
+        "label": "memory after leak fix"
+      }
+    ],
+    "tech": [
+      "nodejs",
+      "typescript",
+      "websockets",
+      "redis",
+      "kubernetes",
+      "prometheus"
+    ],
+    "links": {
+      "repo": null,
+      "demo": null,
+      "note": "Proprietary · built at Vama"
+    },
+    "caseStudy": {
+      "problem": "Live chat and voice consultations need sub-second delivery, presence and typing indicators. The original single-node socket server could not scale horizontally, dropped connections on every deploy, and eventually started getting OOMKilled under peak load.",
+      "architecture": "Stateless gateway pods behind a load balancer terminate WebSocket connections. Each pod keeps only local connection state; cross-pod fan-out happens over Redis pub/sub channels keyed by conversation. Domain services publish events to the gateway rather than talking to sockets directly, and a Kubernetes HPA scales pods on connection count.",
+      "decisions": [
+        {
+          "title": "Redis pub/sub over sticky sessions",
+          "body": "Any pod can serve any user, so deploys and autoscaling never pin users to a node that is about to disappear."
+        },
+        {
+          "title": "Gateway owns sockets, services own logic",
+          "body": "Business logic stays in regular HTTP services. The gateway is a thin, well-tested transport layer that rarely changes."
+        },
+        {
+          "title": "Scale on connections, not CPU",
+          "body": "WebSocket load is memory and file-descriptor bound, so a custom metric drives autoscaling."
+        }
+      ],
+      "implementation": [
+        "Connection registry with heartbeat-based liveness and explicit cleanup on disconnect.",
+        "Graceful shutdown: pods stop accepting new upgrades, notify clients to reconnect elsewhere, then drain.",
+        "Prometheus metrics for open connections, message latency and pub/sub lag, with Grafana dashboards and alerts."
+      ],
+      "challenges": [
+        {
+          "title": "An OOMKilled mystery",
+          "body": "Memory grew steadily until pods were killed. Heap snapshots taken minutes apart showed socket objects surviving disconnect, retained by listener closures in a room map. Fixing the cleanup path took steady-state memory from 4 GB to 350 MB."
+        },
+        {
+          "title": "Reconnect storms",
+          "body": "Rolling deploys caused thousands of clients to reconnect at once. Jittered client backoff and staged draining smoothed the spike."
+        }
+      ],
+      "performance": [
+        "Memory per pod held flat across days after the leak fix.",
+        "Fan-out cost is O(subscribers on this pod), not O(all connections).",
+        "Message payloads kept small; heavy data fetched over HTTP on demand."
+      ],
+      "lessons": [
+        "Long-lived connections turn small leaks into outages. Test disconnect paths as seriously as connect paths.",
+        "Heap profiling beats intuition every time.",
+        "Make the transport layer boring so product teams can move fast on top of it."
+      ]
+    }
+  },
+  {
+    "slug": "job-queue",
+    "title": "Distributed Job Queue",
+    "kind": "Async background processing",
+    "status": "production",
+    "context": "Vama · 2024–present",
+    "illustration": "queue",
+    "summary": "A background processing system that moved slow, bursty work off the request path, cutting server load by 45% and powering user-journey tracking.",
+    "metrics": [
+      {
+        "value": "−45%",
+        "label": "server load"
+      },
+      {
+        "value": "At-least-once",
+        "label": "delivery semantics"
+      },
+      {
+        "value": "0",
+        "label": "lost jobs on deploy"
+      }
+    ],
+    "tech": [
+      "python",
+      "django",
+      "rabbitmq",
+      "redis",
+      "postgresql",
+      "docker"
+    ],
+    "links": {
+      "repo": null,
+      "demo": null,
+      "note": "Proprietary · built at Vama"
+    },
+    "caseStudy": {
+      "problem": "Notifications, analytics events and post-consultation processing ran inline with API requests. Spikes in traffic meant slow responses and timeouts for everyone, and any failure in a third-party call surfaced as a user-facing error.",
+      "architecture": "API handlers write a record and enqueue a job to RabbitMQ. Celery workers, split into queues by priority and workload type, consume jobs and write results back. Failed jobs retry with exponential backoff and land in a dead-letter queue for inspection.",
+      "decisions": [
+        {
+          "title": "Separate queues per workload",
+          "body": "Slow third-party calls never block time-sensitive notifications."
+        },
+        {
+          "title": "Idempotent tasks",
+          "body": "Every job carries an idempotency key so retries and redeliveries are safe."
+        },
+        {
+          "title": "Acks after completion",
+          "body": "Late acknowledgement means a crashed worker's job is redelivered rather than lost."
+        }
+      ],
+      "implementation": [
+        "Celery workers on RabbitMQ with per-queue concurrency and prefetch limits.",
+        "Dead-letter queue with a small admin view to replay or discard jobs.",
+        "Queue depth and job latency exported to Prometheus, alerting on backlog growth."
+      ],
+      "challenges": [
+        {
+          "title": "Poison messages",
+          "body": "One malformed payload could retry forever. A retry ceiling plus DLQ routing contained the blast radius."
+        },
+        {
+          "title": "Ordering",
+          "body": "Some user-journey events must be processed in order. They are partitioned by user so a single worker handles each user's stream."
+        }
+      ],
+      "performance": [
+        "API p95 latency dropped as heavy work left the request path.",
+        "Server load reduced by 45% at equal traffic.",
+        "Workers scale independently of the web tier."
+      ],
+      "lessons": [
+        "Design every task as if it will run twice.",
+        "Queue depth is the single most useful health metric for async systems."
+      ]
+    }
+  },
+  {
+    "slug": "ai-moderation",
+    "title": "AI Moderation Pipeline",
+    "kind": "Event-driven ML pipeline",
+    "status": "production",
+    "context": "Vama · 2025",
+    "illustration": "pipeline",
+    "summary": "An asynchronous pipeline that audits every completed chat and voice consultation using speech-to-text transcription followed by LLM review.",
+    "metrics": [
+      {
+        "value": "100%",
+        "label": "consults audited"
+      },
+      {
+        "value": "Chat + voice",
+        "label": "modalities"
+      },
+      {
+        "value": "Async",
+        "label": "zero user latency"
+      }
+    ],
+    "tech": [
+      "python",
+      "fastapi",
+      "rabbitmq",
+      "postgresql",
+      "clickhouse",
+      "aws"
+    ],
+    "links": {
+      "repo": null,
+      "demo": null,
+      "note": "Proprietary · built at Vama"
+    },
+    "caseStudy": {
+      "problem": "Manual review could only sample a small fraction of consultations, so policy violations and quality issues were found late, if at all.",
+      "architecture": "A consultation-completed event triggers the pipeline. Voice recordings are transcribed, then the transcript and chat log go through a structured LLM review that returns categorised findings. Results are stored for the operations team and aggregated for analytics.",
+      "decisions": [
+        {
+          "title": "Stage-per-queue pipeline",
+          "body": "Transcription and review run as separate stages, so a slow provider in one never stalls the other."
+        },
+        {
+          "title": "Structured outputs",
+          "body": "The LLM returns a fixed schema of categories and severities, which keeps results queryable and testable."
+        },
+        {
+          "title": "Human in the loop",
+          "body": "The pipeline flags; people decide. High-severity findings go to a review queue."
+        }
+      ],
+      "implementation": [
+        "Event-driven stages with retries and per-stage dead-letter handling.",
+        "Prompt and schema versioning so findings can be traced to the model and prompt that produced them.",
+        "Aggregates in ClickHouse for trend dashboards."
+      ],
+      "challenges": [
+        {
+          "title": "Cost control",
+          "body": "Long voice consults are expensive to transcribe and review. Chunking and skipping silent segments kept spend predictable."
+        },
+        {
+          "title": "False positives",
+          "body": "Early prompts over-flagged. A labelled evaluation set made prompt changes measurable instead of anecdotal."
+        }
+      ],
+      "performance": [
+        "Fully asynchronous: no impact on consultation latency.",
+        "Throughput scales with worker count per stage."
+      ],
+      "lessons": [
+        "Treat prompts like code: version them and test them against fixtures.",
+        "Put a schema between the model and the rest of your system."
+      ]
+    }
+  }
+]

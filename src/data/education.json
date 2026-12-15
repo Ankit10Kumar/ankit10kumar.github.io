@@ -1,0 +1,23 @@
+{
+  "degrees": [
+    {
+      "institution": "Guru Gobind Singh Indraprastha University",
+      "short": "GGSIPU",
+      "degree": "Bachelor of Technology",
+      "field": "Computer Science Engineering",
+      "location": "Delhi, India",
+      "start": 2019,
+      "end": 2023,
+      "coursework": [
+        { "name": "Data Structures & Algorithms", "icon": "binary", "applied": "Choosing the right structure for hot paths and memory-sensitive services." },
+        { "name": "Computer Networks", "icon": "network", "applied": "TCP, load balancing and real-time WebSocket traffic at scale." },
+        { "name": "Database Systems", "icon": "database", "applied": "Index design, query plans and transactional guarantees." },
+        { "name": "Operating Systems", "icon": "cpu", "applied": "Concurrency, memory and the limits every long-lived service hits." }
+      ]
+    }
+  ],
+  "achievements": [
+    { "metric": "2×", "title": "Best Performer of the Month", "detail": "Vama · November & December 2025", "icon": "trophy" },
+    { "metric": "+90%", "title": "Daily revenue growth", "detail": "Driven by product features I built and shipped at Vama", "icon": "trend" }
+  ]
+}

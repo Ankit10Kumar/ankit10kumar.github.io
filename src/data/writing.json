@@ -1,0 +1,12 @@
+{
+  "sample": true,
+  "note": "Article previews are sample content. Replace with real posts and URLs.",
+  "posts": [
+    { "category": "System Design", "title": "Designing systems that scale past the first 10K users", "excerpt": "Stateless services, queues at the seams and the metrics that tell you when to change course.", "date": "2026-11-18", "readingTime": 12, "url": null },
+    { "category": "Databases", "title": "Reading query plans: a practical guide to PostgreSQL indexing", "excerpt": "Seq scans, bitmap heap scans and the composite index you actually needed.", "date": "2026-10-02", "readingTime": 9, "url": null },
+    { "category": "Architecture", "title": "Microservices without the distributed monolith", "excerpt": "Service boundaries, async contracts and when a modular monolith is the better call.", "date": "2026-08-21", "readingTime": 11, "url": null },
+    { "category": "Caching", "title": "Redis caching strategies beyond get and set", "excerpt": "Cache-aside, write-through, jittered TTLs and how to survive a stampede.", "date": "2026-07-09", "readingTime": 8, "url": null },
+    { "category": "Distributed Systems", "title": "Hunting a 4 GB memory leak in a WebSocket server", "excerpt": "Heap snapshots, retained closures and the one-line fix that took a pod from 4 GB to 350 MB.", "date": "2026-05-27", "readingTime": 10, "url": null },
+    { "category": "API Design", "title": "API design rules I keep coming back to", "excerpt": "Idempotency keys, cursor pagination, error envelopes and versioning you won't regret.", "date": "2026-04-14", "readingTime": 7, "url": null }
+  ]
+}

@@ -1,0 +1,61 @@
+[
+  {
+    "id": "vama",
+    "company": "Vama",
+    "legalName": "Selectastro Private Limited",
+    "logo": "V",
+    "logoColor": "#377AFF",
+    "title": "Software Developer",
+    "type": "Full-time",
+    "location": "Delhi, India",
+    "start": "Jun 2024",
+    "end": "Present",
+    "summary": "Real-time consultation platform serving 50K+ daily active users.",
+    "highlights": [
+      { "metric": "10K+", "label": "concurrent sockets" },
+      { "metric": "4 GB → 350 MB", "label": "memory after leak fix" },
+      { "metric": "−45%", "label": "server load" }
+    ],
+    "bullets": [
+      "Architected a horizontally scalable distributed system, including a Kubernetes WebSocket gateway handling 10K+ concurrent connections and 100K+ daily messages.",
+      "Built an AI moderation pipeline that audits completed chat and voice consults with speech-to-text and LLM review.",
+      "Diagnosed a critical OOMKilled memory leak through heap profiling, tracing it to retained socket references and cutting memory from 4 GB to 350 MB."
+    ],
+    "details": [
+      "Implemented a background processing system that reduced server load by 45% and improved user-journey tracking for marketing.",
+      "Redesigned the centralized analytics pipeline on RudderStack, unifying Meta Pixel, Mixpanel and Adjust data for personalised feature rollouts.",
+      "Owned production reliability: improved monitoring and resolved 55+ critical security issues within committed timelines.",
+      "Shipped revenue-impacting product features that contributed to a 90% increase in daily revenue.",
+      "Mentored junior developers through design reviews, debugging support and implementation guidance.",
+      "Best Performer of the Month, November and December 2025."
+    ],
+    "tech": ["nodejs", "nestjs", "express", "django", "python", "websockets", "postgresql", "mongodb", "redis", "kubernetes", "docker", "aws", "prometheus", "grafana"]
+  },
+  {
+    "id": "inept",
+    "company": "Inept Studio",
+    "logo": "IS",
+    "logoColor": "#66BDFF",
+    "title": "Full Stack Developer",
+    "type": "Full-time",
+    "location": "Delhi, India",
+    "start": "Aug 2023",
+    "end": "May 2024",
+    "summary": "Product studio building SaaS and startup platforms end to end: web, mobile and APIs.",
+    "highlights": [
+      { "metric": "−35%", "label": "server load (WiseQ)" },
+      { "metric": "−25%", "label": "cold-start latency" },
+      { "metric": "5+", "label": "schools onboarded" }
+    ],
+    "bullets": [
+      "Key contributor to WiseQ, a SaaS mentoring platform; offloaded notification and activity tracking to AWS Lambda and SQS, cutting server load by 35%.",
+      "Migrated a Shopify Embedded app to a standalone Next.js application, reducing cold-start latency by 25%.",
+      "Led full-stack development of Upmarks, a gamified learning platform adopted into the curriculum of 5+ schools."
+    ],
+    "details": [
+      "Designed and built Mera Vaahan, a QR code-based parking management system that secures owner communication and speeds up incident resolution.",
+      "Developed RESTful APIs and integrated secure payment workflows for early-stage startup platforms."
+    ],
+    "tech": ["nodejs", "express", "nestjs", "aws", "mysql", "mongodb", "typescript"]
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "username": "Ankit10Kumar",
+  "mode": "live",
+  "note": "mode: 'live' fetches public GitHub data at build time and every 6 hours, falling back to sample data if the API is unreachable. Set to 'sample' to always show the placeholder below.",
+  "privateWorkNote": "Most of my production work lives in private company repositories.",
+  "fallbackLanguages": [
+    { "name": "TypeScript", "percent": 38 },
+    { "name": "Python", "percent": 27 },
+    { "name": "JavaScript", "percent": 18 },
+    { "name": "Go", "percent": 9 },
+    { "name": "Dart", "percent": 8 }
+  ],
+  "sample": {
+    "publicRepos": 24,
+    "followers": 48,
+    "stars": 112,
+    "totalContributions": 1184
+  },
+  "openSource": {
+    "sample": true,
+    "items": [
+      { "repo": "ClickHouse/ClickHouse", "title": "Docs fix for materialized view examples", "type": "Documentation", "url": "https://github.com/ClickHouse/ClickHouse" },
+      { "repo": "celery/celery", "title": "Clarify retry backoff behaviour with acks_late", "type": "Issue + PR", "url": "https://github.com/celery/celery" },
+      { "repo": "socketio/socket.io", "title": "Reproduction for adapter memory growth on disconnect", "type": "Bug report", "url": "https://github.com/socketio/socket.io" }
+    ]
+  }
+}

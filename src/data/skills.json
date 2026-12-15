@@ -1,0 +1,50 @@
+{
+  "categories": [
+    { "id": "all", "label": "All" },
+    { "id": "languages", "label": "Languages" },
+    { "id": "backend", "label": "Frameworks" },
+    { "id": "databases", "label": "Databases" },
+    { "id": "cloud", "label": "Cloud & DevOps" },
+    { "id": "tools", "label": "Tools" }
+  ],
+  "items": [
+    { "tech": "typescript", "category": "languages", "level": "Daily driver", "uses": ["Typed Node.js and NestJS services", "Shared DTOs between API and clients", "WebSocket gateway codebase"], "projects": ["realtime-gateway"] },
+    { "tech": "javascript", "category": "languages", "level": "Daily driver", "uses": ["Express.js REST APIs", "Event-driven socket handlers", "Tooling and scripts"], "projects": ["realtime-gateway"] },
+    { "tech": "python", "category": "languages", "level": "Production", "uses": ["Django REST services", "Celery workers for background jobs", "Speech-to-text + LLM moderation pipeline"], "projects": ["job-queue", "ai-moderation"] },
+    { "tech": "go", "category": "languages", "level": "Exploring", "uses": ["Concurrent workers with goroutines and channels", "Low-latency proxies and CLIs"], "projects": [] },
+    { "tech": "sql", "category": "languages", "level": "Production", "uses": ["Query plans and index design", "Analytical queries on ClickHouse", "Schema migrations"], "projects": [] },
+    { "tech": "java", "category": "languages", "level": "Familiar", "uses": ["Data structures and algorithms", "University coursework"], "projects": [] },
+
+    { "tech": "nodejs", "category": "backend", "level": "Daily driver", "uses": ["10K+ concurrent WebSocket connections", "Horizontally scaled stateless APIs", "Heap profiling and memory-leak fixes"], "projects": ["realtime-gateway"] },
+    { "tech": "nestjs", "category": "backend", "level": "Production", "uses": ["Modular services with dependency injection", "Upmarks learning platform APIs"], "projects": [] },
+    { "tech": "express", "category": "backend", "level": "Production", "uses": ["REST APIs and middleware chains", "Payment workflow integrations"], "projects": [] },
+    { "tech": "django", "category": "backend", "level": "Production", "uses": ["Django REST Framework APIs", "Admin tooling for operations teams"], "projects": ["job-queue"] },
+    { "tech": "fastapi", "category": "backend", "level": "Production", "uses": ["Async inference and moderation endpoints", "Typed request validation with Pydantic"], "projects": ["ai-moderation"] },
+    { "tech": "websockets", "category": "backend", "level": "Production", "uses": ["Real-time chat and presence", "Fan-out via Redis pub/sub", "Sticky-session-free scaling"], "projects": ["realtime-gateway"] },
+    { "tech": "rest", "category": "backend", "level": "Daily driver", "uses": ["Resource-oriented API design", "Versioning, pagination and idempotency keys"], "projects": [] },
+    { "tech": "grpc", "category": "backend", "level": "Exploring", "uses": ["Internal service-to-service contracts", "Protobuf schema evolution"], "projects": [] },
+    { "tech": "graphql", "category": "backend", "level": "Familiar", "uses": ["Aggregating multiple services behind one schema", "DataLoader batching"], "projects": [] },
+
+    { "tech": "postgresql", "category": "databases", "level": "Production", "uses": ["Transactional core data", "Index tuning with EXPLAIN ANALYZE", "Row-level locking for queues"], "projects": ["job-queue"] },
+    { "tech": "mongodb", "category": "databases", "level": "Production", "uses": ["Geospatial indexes for location search", "Flexible content schemas"], "projects": [] },
+    { "tech": "mysql", "category": "databases", "level": "Production", "uses": ["Mera Vaahan parking system", "Relational reporting"], "projects": [] },
+    { "tech": "redis", "category": "databases", "level": "Production", "uses": ["Pub/sub for socket fan-out", "Rate limiting and caching", "Distributed locks"], "projects": ["realtime-gateway"] },
+    { "tech": "clickhouse", "category": "databases", "level": "Production", "uses": ["Event analytics at scale", "Materialized views for dashboards"], "projects": ["ai-moderation"] },
+    { "tech": "elasticsearch", "category": "databases", "level": "Familiar", "uses": ["Full-text search", "Log exploration"], "projects": [] },
+
+    { "tech": "docker", "category": "cloud", "level": "Daily driver", "uses": ["Multi-stage images for every service", "Local parity with docker compose"], "projects": ["realtime-gateway", "job-queue"] },
+    { "tech": "kubernetes", "category": "cloud", "level": "Production", "uses": ["HPA-driven gateway autoscaling", "Graceful connection draining", "Resource limits and OOM triage"], "projects": ["realtime-gateway"] },
+    { "tech": "aws", "category": "cloud", "level": "Production", "uses": ["Lambda + SQS for offloaded workloads", "S3, EC2 and IAM", "Cut server load by 35% on WiseQ"], "projects": ["job-queue"] },
+    { "tech": "terraform", "category": "cloud", "level": "Exploring", "uses": ["Reproducible environments", "Module-based infrastructure"], "projects": [] },
+    { "tech": "nginx", "category": "cloud", "level": "Production", "uses": ["Reverse proxy and TLS termination", "WebSocket upgrade handling"], "projects": [] },
+    { "tech": "prometheus", "category": "cloud", "level": "Production", "uses": ["Service metrics and alert rules", "Connection and queue-depth SLIs"], "projects": ["realtime-gateway"] },
+    { "tech": "grafana", "category": "cloud", "level": "Production", "uses": ["Dashboards with Loki logs", "On-call runbooks"], "projects": ["realtime-gateway"] },
+
+    { "tech": "git", "category": "tools", "level": "Daily driver", "uses": ["Trunk-based workflows", "Clean history and reviewable diffs"], "projects": [] },
+    { "tech": "github", "category": "tools", "level": "Daily driver", "uses": ["Code review", "Actions-based CI/CD"], "projects": [] },
+    { "tech": "postman", "category": "tools", "level": "Daily driver", "uses": ["API contract testing", "Shared collections for QA"], "projects": [] },
+    { "tech": "rabbitmq", "category": "tools", "level": "Production", "uses": ["Celery broker for background jobs", "Dead-letter queues and retries"], "projects": ["job-queue"] },
+    { "tech": "kafka", "category": "tools", "level": "Exploring", "uses": ["Event streaming and replay", "Consumer groups for parallelism"], "projects": [] },
+    { "tech": "linux", "category": "tools", "level": "Daily driver", "uses": ["Debugging on production hosts", "Shell automation"], "projects": [] }
+  ]
+}

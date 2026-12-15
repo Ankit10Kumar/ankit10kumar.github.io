@@ -1,0 +1,108 @@
+{
+  "name": "Ankit Kumar",
+  "firstName": "Ankit",
+  "monogram": "AK",
+  "title": "Software Engineer",
+  "role": "Software Engineer",
+  "tagline": "I build software that stays fast under load and reliable in production, from real-time gateways and async pipelines to the APIs and infrastructure that power them.",
+  "shareTagline": "Real-time gateways, async pipelines and the infrastructure that keeps them fast.",
+  "intro": "Software engineer at Vama, where I build the distributed platform behind a real-time consultation platform serving 50K+ daily users: a Kubernetes WebSocket gateway holding 10K+ concurrent connections, background pipelines and the observability that keeps them honest.",
+  "location": "Delhi, India",
+  "timezone": "IST (UTC+5:30)",
+  "email": "yaksingh2000@gmail.com",
+  "resume": "https://drive.google.com/file/d/1MmuSdlJd0UcGCTiW342G5auowHgARH_h/view",
+  "availability": {
+    "open": true,
+    "label": "Open to explore",
+    "detail": "Open to full-time software engineering roles, remote or hybrid."
+  },
+  "socials": {
+    "github": "https://github.com/Ankit10Kumar",
+    "linkedin": "https://www.linkedin.com/in/ankit-kumar-591b521a9"
+  },
+  "about": {
+    "paragraphs": [
+      "I'm a software engineer drawn to the unglamorous parts of the stack: the queue that never drops a job, the socket server that survives a deploy, the query that went from seconds to milliseconds because someone read the plan.",
+      "For the last few years I've built production systems end to end, from API design and data modelling to Kubernetes manifests and Grafana dashboards."
+    ],
+    "philosophy": [
+      {
+        "title": "Boring is a feature",
+        "body": "Pick well-understood tools, make failure modes explicit, and save novelty for the problems that need it."
+      },
+      {
+        "title": "Measure, then optimise",
+        "body": "Metrics, traces and heap profiles before opinions. Most performance wins are found, not guessed."
+      },
+      {
+        "title": "Design for the 3 a.m. page",
+        "body": "Idempotent jobs, graceful shutdown, useful logs. Systems should be easy to operate by whoever is on call."
+      },
+      {
+        "title": "Build first, then optimise",
+        "body": "Everything starts clumsy. Ship something that works, learn where it actually hurts, then refine. Polish follows usage, not guesses."
+      }
+    ],
+    "exploring": [
+      {
+        "topic": "AI agents with tool calling and MCP",
+        "stage": "Prototyping"
+      },
+      {
+        "topic": "Evals and guardrails for LLM features",
+        "stage": "Learning"
+      },
+      {
+        "topic": "RAG pipelines with pgvector",
+        "stage": "Prototyping"
+      },
+      {
+        "topic": "Go for high-throughput services",
+        "stage": "Prototyping"
+      },
+      {
+        "topic": "gRPC for service-to-service APIs",
+        "stage": "Prototyping"
+      }
+    ],
+    "stats": [
+      {
+        "value": 3,
+        "suffix": "+",
+        "label": "Years building production systems",
+        "context": "Shipping to production since Aug 2023.",
+        "href": "#experience",
+        "cta": "See the roles",
+        "accent": "blue"
+      },
+      {
+        "value": 50,
+        "suffix": "K+",
+        "label": "Daily active users served",
+        "context": "On Vama's real-time consultation platform.",
+        "href": "#experience",
+        "cta": "See the role",
+        "accent": "cyan"
+      },
+      {
+        "value": 10,
+        "suffix": "K+",
+        "label": "Concurrent WebSocket connections",
+        "context": "Held open by a Kubernetes-hosted gateway.",
+        "href": "/projects/realtime-gateway",
+        "cta": "Read the case study",
+        "accent": "green"
+      },
+      {
+        "value": 55,
+        "suffix": "+",
+        "label": "Critical security issues resolved",
+        "context": "Each one closed within its committed timeline.",
+        "href": "#experience",
+        "cta": "See the role",
+        "accent": "amber"
+      }
+    ],
+    "nowUpdated": "Dec 2026"
+  }
+}
